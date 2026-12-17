@@ -1,0 +1,55 @@
+/* Same native range and select in both the IDE and local coach. */
+.kn-models{--mandarin:#ff681d;container-type:inline-size;display:block;width:100%;max-width:520px;min-width:0;
+  color:#f4f4f4;font:400 13px/1.4 "Instrument Sans Variable",system-ui,sans-serif;text-align:left;
+  letter-spacing:-.015em;grid-column:1/-1;align-self:stretch;margin-block:10px 3px}
+.kn-models[hidden],.kn-models [hidden]{display:none!important}
+.kn-models .km-chassis{background:linear-gradient(150deg,#1e1e1e,#151515);border-radius:18px;
+  padding:8px;box-shadow:inset 0 1px #ffffff12,0 3px 12px #0002}
+.kn-models .km-title,.kn-models .km-ticks,.kn-models .km-base{display:flex;justify-content:space-between;align-items:center;min-width:0;gap:5px}
+.kn-models .km-title{padding:4px 7px 9px}
+.kn-models .km-title span{color:#bcbcbc}
+.kn-models .km-title strong{margin-left:6px;font-weight:520;color:white}
+.kn-models .km-title small{font:11px/1.35 "IBM Plex Mono",monospace;color:#ffac79;max-width:47%;overflow-wrap:anywhere}
+.kn-models .km-well{background:linear-gradient(170deg,#303030,#202020);border-radius:13px;padding:6px 9px 9px;box-shadow:0 0 0 1px #0006,inset 0 1px #fff1;min-width:0}
+.kn-models .km-rail{position:relative;height:49px;display:block;min-width:0;isolation:isolate}
+.kn-models .km-rail::before{content:"";position:absolute;inset:9px 0;border-radius:24px;
+  background:linear-gradient(180deg,#181818,#292929);box-shadow:inset 0 1px 5px #0009,0 1px 1px #fff1}
+.kn-models .km-rail canvas{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none}
+.kn-models .km-rail input[type=range]{position:absolute;inset:0;display:block;appearance:none;background:transparent;box-shadow:none;
+  margin:0!important;padding:0!important;cursor:grab;width:100%!important;min-width:0;height:49px!important;opacity:1!important;
+  border:none;border-radius:24px;touch-action:pan-y;z-index:1}
+.kn-models .km-rail input::-webkit-slider-runnable-track{background:none;height:100%}
+.kn-models .km-rail input::-webkit-slider-thumb{appearance:none;width:44px;height:100%;background:transparent}
+.kn-models .km-rail input::-moz-range-thumb{width:44px;height:100%;background:none;border:0}
+.kn-models .km-rail input::-moz-range-track{background:none;border:0}
+.kn-models .km-rail input:active{cursor:grabbing}
+.kn-models .km-rail input:disabled{cursor:default}
+.kn-models .km-rail input:focus{outline:none}
+.kn-models .km-rail:focus-within::before,.kn-models .km-base select:focus-visible{outline:2px solid var(--mandarin);outline-offset:3px}
+.kn-models .km-ticks{padding:0 3px;color:#bbb;font-size:11px;line-height:1.2}
+.kn-models .km-base{position:relative;margin-top:12px}
+.kn-models .km-base select{min-width:0;width:100%;margin:0;max-width:100%;font:inherit;letter-spacing:inherit;
+ color:#fbfbfb;background:#181818;border:0;border-radius:18px;box-shadow:inset 0 1px 2px #0009,0 1px 1px #fff2;
+ padding:7px 24px 7px 11px;appearance:none;text-overflow:ellipsis;cursor:pointer;height:34px}
+.kn-models .km-base::after{content:"";pointer-events:none;position:absolute;right:13px;width:6px;height:6px;transform:translateY(-2px) rotate(45deg);border-right:1.4px solid #fff;border-bottom:1.4px solid #fff}
+.kn-models .km-base select:disabled{opacity:.76;cursor:default}
+.kn-models .km-help{display:block;overflow-wrap:anywhere;margin:7px 4px 2px;font-size:11.5px;color:#bbb;line-height:1.42;letter-spacing:0}
+.kn-models .km-help:empty{display:none}
+@container(max-width:180px){
+ .kn-models .km-title,.kn-models .km-ticks{flex-wrap:wrap}
+ .kn-models .km-title small{max-width:100%}
+ .kn-models .km-title strong{display:block;margin:0}
+ .kn-models .km-chassis,.kn-models .km-well{padding:5px}
+}
+@media(forced-colors:active){
+ .kn-models canvas{display:none!important}
+ .kn-models .km-rail input[type=range],.kn-models .km-base select{appearance:auto;border:1px solid ButtonText}
+ .kn-models .km-rail input::-webkit-slider-thumb{appearance:auto}
+ .kn-models .km-base::after{display:none}
+}
+/* Scope the coach's on/off switch decoration away from this native range. */
+.kn-models .km-rail input[type=range]::before{display:none;content:none}
+
+#prefs .km-current{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;min-width:0;padding:12px 0;font:500 14px/1.45 var(--kn-text,system-ui)}
+#prefs .km-current span{min-width:0;flex:1 1 132px;overflow-wrap:anywhere;white-space:normal}
+#prefs .km-current button{min-height:42px;width:auto;flex:none;max-width:100%;white-space:normal;font-size:14px}

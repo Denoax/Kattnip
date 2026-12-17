@@ -1,0 +1,23 @@
+/* The real illustration has black ink over alpha. A warm mat supports
+   contrast without modifying an opaque diagram or its source pixels. */
+:is(#statement,#reader) .kn-figure{margin:1em 0;max-width:100%;break-inside:avoid}
+:is(#statement,#reader) .kn-figure.emblem{float:right;width:min(25%,150px);margin:0 0 10px 18px}
+:is(#statement,#reader) .kn-figure figcaption,.kn-lightbox p{color:#d6d4d2;font:italic 14px/1.45 'Noto Serif','Liberation Serif',serif;text-align:center;margin-top:6px}
+:is(#statement,#reader) .kn-zoom{cursor:zoom-in;display:block;background:transparent;max-width:100%;border:0;padding:0;margin:0 auto;min-height:0}
+:is(#statement,#reader) .kn-zoom img,.kn-lightbox img{display:block;width:auto;height:auto;max-width:100%;margin:auto;object-fit:contain;background:#e5e2db;border-radius:4px}
+.kn-lightbox{box-sizing:border-box;max-width:96vw;width:fit-content;max-height:94dvh;border:0;background:#171717;color:white;padding:12px;overflow:auto}
+.kn-lightbox::backdrop{background:#000b}
+.kn-lightbox button{color:#111;background:#f7f7f7;font:500 14px/1.4 sans-serif;border:0;border-radius:22px;padding:8px 14px;min-height:40px;cursor:pointer;margin:0 6px 8px 0}
+.kn-lightbox section{max-height:68dvh;overflow:auto}
+.kn-lightbox section:not(.enlarged) img{max-height:67dvh}
+.kn-lightbox section.enlarged img{max-width:none}
+.kn-lightbox :focus-visible,:is(#statement,#reader) .kn-zoom:focus-visible{outline:2px solid #ff975b;outline-offset:2px}
+:is(#statement,#reader) .kn-expression{font:italic 1em/1.5 'Noto Serif','Liberation Serif',serif;color:inherit;white-space:normal;overflow-wrap:anywhere;letter-spacing:0}
+:is(#statement,#reader) .kn-expression[data-incomplete]{font-style:normal;color:#edc4aa}
+@media(max-width:410px){
+ :is(#statement,#reader) .kn-figure.emblem{float:none;width:min(45%,112px);margin:0 auto 14px}
+}
+@media(forced-colors:active){
+ .kn-lightbox button,:is(#statement,#reader) .kn-zoom{border:1px solid ButtonText}
+ .kn-lightbox img,:is(#statement,#reader) .kn-zoom img{forced-color-adjust:none}
+}

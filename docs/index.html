@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="canonical" href="https://denoax.github.io/Kattnip/">
+  <link rel="author" href="https://github.com/Denoax/Kattnip">
+  <meta name="description" content="Read a Kattis problem in Chromium, test a C++20 draft in VS Code and understand a failing case.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'; font-src data:; img-src 'self' data:; media-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
+  <meta name="application-name" content="Kattnip 023">
+  <title>Kattnip · Kattis in VS Code</title>
+
+<link rel="stylesheet" href="./style.css?v=bd68060cdbd2d778">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <button type="button" id="open-drawer" class="hamburger" aria-label="Open menu" hidden><i></i><i></i></button>
+    <a class="brand" href="#top"><svg xmlns="http://www.w3.org/2000/svg" class="star-logo" viewBox="0 0 128 128" width="128" height="128" aria-hidden="true">
+ <g stroke="#080808" stroke-linejoin="round" stroke-linecap="round">
+  <path stroke="#a0a0a0" stroke-width="2.2" fill="#101010" d="M8 119Q8 101 23 95L13 71Q20 63 33 66H95Q108 63 115 71L105 95Q120 101 120 119Z"/>
+  <path stroke-width="5" fill="#ff741d" d="M19 50Q11 37 13 8Q28 5 47 19Q64 14 81 19Q100 5 115 8Q117 35 109 50C117 80 96 94 64 99C32 94 11 80 19 50Z"/>
+  <path fill="#a33d0a" stroke="none" d="M19 16L22 39Q30 29 39 24Q30 17 19 16M109 16L106 39Q98 29 89 24Q98 17 109 16"/>
+  <path fill="#121212" d="M51 20L56 34L57 19M61 18L65 37L68 18M72 19L73 32L79 19M17 64L30 68L18 70M111 64L98 68L110 70"/>
+  <path fill="#fff4e9" stroke="none" d="M25 78Q29 63 51 66L64 60L77 66Q99 63 103 78Q94 91 64 96Q34 91 25 78"/>
+  <path stroke-width="4.5" fill="#070707" d="M14 43Q39 39 57 45L64 47L71 45Q89 39 114 43L113 49L108 50Q106 67 93 67L82 67Q70 66 68 53H60Q58 66 46 67H35Q22 67 20 50L15 49Z"/>
+  <path d="M26 48L37 47L29 55M77 48L90 47L79 56" fill="#eee" stroke="none"/>
+  <path d="M43 47L36 54M96 47L89 54" stroke-width="2.6" stroke="#777"/>
+  <path d="M58 69Q64 67 70 69L64 74Z" fill="#141414" stroke-width="2"/>
+  <path d="M64 74L64 78Q59 83 54 79M64 78Q69 83 74 79" fill="none" stroke-width="3"/>
+  <path d="M8 117Q8 102 28 95L14 70L63 103L114 70L100 95Q120 102 120 117V121H8Z" fill="#0e0e0e" stroke-width="4"/>
+  <path d="M17 76L57 102L57 120L35 102L44 99Z M111 76L71 102L71 120L93 102L84 99Z" fill="#444"/>
+  <path d="M17 76L57 102M111 76L71 102" fill="none" stroke="#ccc" stroke-width="2.5"/>
+  <path d="M64 105V120" stroke="#ff681d" stroke-width="3"/>
+ </g>
+</svg>Kattnip</a>
+    <nav aria-label="Main navigation" class="primary-nav" hidden>
+      <button type="button" class="nav-trigger" id="tutorial-trigger" aria-haspopup="dialog" hidden>Tutorial</button>
+      <button type="button" class="nav-trigger" id="setup-trigger" aria-haspopup="dialog">Setup</button>
+      <button type="button" id="about-trigger" class="plain">About me</button>
+    </nav>
+  </header>
+  <main id="app" class="page">
+    <section class="kn-static">
+      <h1>The engine for Kattis</h1>
+      <p>Use Chromium and Microsoft VS Code on Linux x86-64 to find the case your C++ solution missed.</p>
+      <p id="kn-parts">Check the <a href="https://github.com/Denoax/Kattnip/releases/download/v0.23.0/SHA256SUMS">checksums</a>. Download the <a href="https://github.com/Denoax/Kattnip/releases/download/v0.23.0/Kattnip-023-browser.zip">Chromium ZIP</a>, <a href="https://github.com/Denoax/Kattnip/releases/download/v0.23.0/Kattnip-023.vsix">VS Code extension</a> and <a href="https://github.com/Denoax/Kattnip/releases/download/v0.23.0/Kattnip-023-service.zip">local service</a>.</p>
+      <p>Extract the Chromium ZIP into a permanent folder. At chrome://extensions, enable Developer mode and choose Load unpacked. Select the folder containing manifest.json. Copy the extension ID. In Details, turn off file access and Incognito if shown. In VS Code, choose Install from VSIX. Use the ID to start the required Linux service as shown in the setup guide.</p>
+      <p><a href="https://github.com/Denoax/Kattnip/releases/download/v0.23.0/Kattnip-023-Linux-x86_64.zip">Download the complete Linux kit</a></p>
+      <p><a href="https://github.com/Denoax/Kattnip/blob/main/START.md">Installation guide</a> · <a href="https://github.com/Denoax/Kattnip">Project on GitHub</a></p>
+      <p>The interactive tutorial needs JavaScript. An earlier walkthrough shows why lower_bound excludes values equal to the target.</p>
+    </section>
+  </main>
+<script src="./web.js?v=4759d29fadbcb49e"></script>
+</body>
+</html>

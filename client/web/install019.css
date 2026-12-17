@@ -1,0 +1,124 @@
+/* Website only. Share the existing text face and keep the artwork full bleed. */
+.home-009 {
+  --body-type: 400 16px/25px var(--kn-ui-text);
+  --action-type: 500 15px/21px var(--kn-ui-text);
+  --detail-type: 450 14px/21px var(--kn-ui-text);
+  --action-paper:#f5f5f4; --muted:#c2c3c5; --action-ink:#101112;
+  --unit:4px; --hit:44px; --corner:12px;
+}
+.kn-static {max-width:38rem;margin:10vh auto;font:400 16px/1.55 system-ui,sans-serif;padding:0 16px}
+.kn-static a {color:#fff;text-decoration:underline;text-underline-offset:4px}
+.kn-static p {margin:16px 0}
+#open-drawer[hidden],.motion-key[hidden],.site-header nav[hidden],.menu-list button[hidden],#tutorial-trigger[hidden]{display:none!important}
+.home-009 .primary-nav button {font:var(--action-type);min-height:var(--hit);letter-spacing:normal}
+.home-009 .quiet-action {color:#dbdcdf}
+.home-009 .quiet-action:hover {color:#fff;text-decoration:underline;text-underline-offset:4px}
+.home-009 .landing :is(h1,h1 span,p,.hero-actions) {animation:none;opacity:1;transform:none}
+.home-009 .landing .field {animation:kn-reveal .62s ease-out}
+@keyframes kn-reveal {from{opacity:.5}to{opacity:1}}
+body .dock .rail button {height:var(--hit)}
+body .dock .motion-key {align-self:flex-start;margin-top:auto;padding:9px;min-height:var(--hit);color:#bbb;font:var(--detail-type);border:0;border-radius:10px;background:transparent;cursor:pointer}
+body .dock .motion-key:is(:hover,:focus-visible) {color:white;background:#ffffff1c}
+.home-009 .film-inner {max-width:min(100%,max(420px,calc((100dvh - 176px)*16/9)));margin-inline:auto}
+.home-009 .film-inner h2 {font-size:clamp(30px,min(3.6vw,6.2vh),56px);line-height:1.1;margin:0 0 8px}
+.home-009 #film-summary {font:var(--body-type);letter-spacing:normal;color:var(--muted);margin-bottom:18px;font-variant-numeric:tabular-nums}
+.home-009 .film-description.visible {position:static;height:auto;width:auto;clip-path:none;white-space:normal;font:var(--body-type);margin-top:16px}
+.home-009 .site-header .ke-sheet:has(.start-pane:not([hidden])) {
+  width:min(492px,100% - 28px);max-height:calc(100dvh - 32px);
+  overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  padding:clamp(18px,3vh,28px) clamp(18px,3.5vw,30px);border:0;
+  background:linear-gradient(143deg,#212224f7,#101112fa 48%);backdrop-filter:none;
+  border-radius:22px;box-shadow:0 12px 52px #0005;
+}
+.home-009 .ke-sheet .start-pane {text-align:left;display:block;min-width:0;overflow-wrap:anywhere;color:var(--action-paper);font:var(--detail-type);letter-spacing:normal}
+.home-009 .site-header .start-pane h2 {font:500 clamp(26px,4.4vw,34px)/1.15 var(--sans);letter-spacing:-.04em;margin:0 40px 3px 0;outline:none}
+.home-009 .site-header .start-pane .exit {background:none;color:var(--muted);right:-9px;top:-9px;font:400 24px/1 system-ui,sans-serif;width:44px;height:44px}
+.home-009 .site-header .start-pane .exit:hover {background:#ffffff18}
+.home-009 .start-pane :is(p,li,summary,a) {font:var(--detail-type);letter-spacing:normal}
+.home-009 .start-pane p,.home-009 .start-pane ol {margin:12px 0;color:var(--muted)}
+.home-009 .start-pane p.kit-version {margin:0;color:var(--muted);font-variant-numeric:tabular-nums}
+.home-009 .start-pane li {padding-left:4px;margin-bottom:9px}
+.home-009 .start-pane ol {padding-left:20px}
+.home-009 .start-pane strong,.home-009 .start-pane li::marker {color:var(--action-paper);font-weight:550}
+.home-009 .start-pane a {display:inline-flex;align-items:center;min-height:36px;color:var(--action-paper);text-decoration:underline;text-underline-offset:4px}
+.home-009 .start-pane .kit-links {display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:18px}
+.home-009 .start-pane a.kn-kit {font:var(--action-type);min-height:var(--hit);background:var(--action-paper);color:var(--action-ink);padding:8px 18px;border-radius:999px;text-decoration:none}
+.home-009 .start-pane a.kn-kit:hover {background:#ddd}
+.home-009 .start-pane .kn-manual summary {color:var(--action-paper);cursor:pointer;min-height:42px;padding:10px 0}
+.home-009 .start-pane .kn-manual p {margin-top:0}
+.home-009 .kn-walkthrough {border:0;background:#121315}
+.home-009 .kl-caption {border:0;padding-bottom:0;margin:0 0 4px;font:var(--detail-type)}
+.home-009 .kl-close {width:var(--hit);height:var(--hit)}
+.home-009 .kn-lesson button {font-size:14px}
+.home-009 .kn-lesson .kl-buffer,.home-009 .kn-lesson .kl-diff {font-size:14px;line-height:21px}
+.home-009 #kn-notices :is(input,p,summary,button,a,.kn-count) {font:var(--detail-type);letter-spacing:normal}
+.home-009 #kn-notices a {min-height:28px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+.home-009 :is(a,button,summary):focus:not(:focus-visible) {outline:none;box-shadow:none}
+.home-009 :is(a,button,summary,input,video):focus-visible {outline:2px solid #fff;outline-offset:3px;box-shadow:none}
+.home-009 .dock button:focus-visible {outline-offset:-3px}
+.home-009 .connect-weave {pointer-events:none}
+.home-009 .earthscape {margin-inline:calc(-1 * var(--inner));margin-left:calc(-1 * (var(--inner) + var(--dock)))}
+.home-009 .earthscape .wordmark {font-size:clamp(40px,16.3vw,362px)}
+@media(max-width:740px) {
+  .home-009 {--dock:40px;--inner:clamp(10px,3.5vw,24px)}
+  .home-009 .site-header {height:62px;min-height:62px}
+  .home-009 .landing {min-height:calc(100svh - 62px);padding-top:min(30svh,255px);padding-bottom:clamp(44px,9svh,74px)}
+  .home-009 .landing .field {top:-62px;height:calc(100% + 62px)}
+  .home-009 .opening {padding:0}
+  .home-009 .opening h1 {font-size:clamp(32px,13vw,72px);letter-spacing:-.065em}
+  .home-009 .opening p {font-size:15px;line-height:22px}
+  .home-009 .hero-actions {gap:10px 16px;margin-top:20px}
+  .home-009 .hero-actions button {font-size:14px}
+  .home-009 .hero-actions .connect-engine {padding:8px 15px}
+  .home-009 .film-inner h2 {font-size:clamp(23px,7vw,34px)}
+  .home-009 #film-summary {font:var(--detail-type)}
+  .home-009 .site-header .ke-sheet:has(.start-pane:not([hidden])) {padding:18px;width:calc(100% - 20px);max-height:calc(100dvh - 20px);border-radius:18px}
+  .home-009 .earthscape {min-height:62svh}
+  .home-009 #kn-notices .kn-toolbar {padding-block:8px}
+}
+@media(max-height:500px) and (orientation:landscape) {
+  .home-009 .landing {min-height:calc(100svh - 62px);padding-block:22px 38px}
+  .home-009 .opening {max-width:66%;padding:0}
+  .home-009 .opening h1 {font-size:clamp(30px,10vh,45px);margin:0 0 10px}
+  .home-009 .hero-actions {margin-top:12px}
+  .home-009 .film-inner {max-width:min(100%,max(230px,calc((100dvh - 118px)*16/9)))}
+  .home-009 .film-inner h2 {font-size:22px;line-height:25px;margin-bottom:4px}
+  .home-009 #film-summary {font:var(--detail-type);margin-bottom:8px;text-wrap:pretty}
+}
+@media(forced-colors:active) {
+  .home-009 :is(.ke-sheet,.kn-kit,.kn-walkthrough,.hero-actions button,.rail button){border:1px solid ButtonText}
+  .home-009 .wordmark {-webkit-text-fill-color:CanvasText}
+  .home-009 :is(a,button,summary,input,video):focus-visible {outline-color:Highlight}
+}
+html[data-kn-paused] .home-009 :is(.field,.drawer-content,.dock,.rail,.mural,.hero-actions button) {animation:none;transition:none}
+@media(prefers-reduced-motion:reduce) {
+  .home-009 :is(.field,.drawer-content,.dock,.rail,.mural,.hero-actions button){animation:none;transition:none}
+}
+.home-009 .opening p {text-wrap:pretty;max-width:40ch}
+.home-009 .hero-actions {position:relative;z-index:2}
+.home-009 .walkthrough .strands.hero {z-index:-1}
+.home-009 .hero-actions .connect-engine {box-shadow:none;mask:none}
+.home-009 .dock .menu-list button {text-align:left}
+.home-009 .site-header .start-pane a:focus-visible {outline-offset:2px}
+.home-009 .start-pane a:not(.kn-kit) {min-height:40px}
+.home-009 .start-pane .kn-manual summary::marker {color:currentColor}
+.home-009 .start-pane .kn-manual summary {list-style-position:inside}
+.home-009 .kn-lesson :is(.kl-link,.kl-action) {min-height:40px}
+/* Keep the first wave below both actions on short and stacked layouts. */
+.home-009 .hero-actions .connect-engine {font:var(--action-type)}
+.home-009 .landing {z-index:2}
+.home-009 .opening .quiet-action {text-shadow:0 1px 3px #000}
+@media(max-width:740px) {
+  .home-009 .hero-actions .connect-engine {font:var(--detail-type);font-weight:500}
+  .home-009 .walkthrough .strands.hero {bottom:calc(100% - var(--strands)*.66)}
+}
+.home-009 .site-header .kn-get{margin:17px 0 0}
+.home-009 .site-header .kn-get a.kn-part{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 10px;align-items:center;text-decoration:none;min-height:46px;padding:9px 16px;border-radius:15px;background:#ffffff0f;color:#fff;font:500 15px/1.45 var(--kn-ui-text,system-ui)}
+.home-009 .site-header .kn-get a.kn-part:hover{background:#ffffff23}
+.home-009 .site-header .kn-get a.kn-part span{font-size:14px;color:#ffac82}
+.home-009 .site-header .kn-get p{margin:7px 2px 3px;color:#ccc}
+.home-009 .site-header .kn-material{display:flex;flex-wrap:wrap;gap:0 18px;margin:10px 2px}
+.home-009 .site-header .kn-material a{min-height:44px}
+@media(forced-colors:active){.home-009 .site-header .kn-get a.kn-part{border:1px solid LinkText}.home-009 .site-header .kn-get a.kn-part span{color:LinkText}}
+
+.home-009 .site-header .ke-sheet:has(.start-pane:not([hidden])){scroll-padding-block:10px}

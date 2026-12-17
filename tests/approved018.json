@@ -1,0 +1,103 @@
+{
+  "reader": {
+    "manifest_version": 3,
+    "name": "Kattnip",
+    "description": "Read a public Open Kattis problem and open it in the paired VS Code window.",
+    "version": "0.18.0",
+    "minimum_chrome_version": "116",
+    "permissions": [
+      "sidePanel",
+      "storage"
+    ],
+    "host_permissions": [
+      "https://open.kattis.com/*",
+      "http://127.0.0.1/*"
+    ],
+    "content_scripts": [
+      {
+        "matches": [
+          "https://open.kattis.com/problems/*"
+        ],
+        "js": [
+          "statement.js"
+        ],
+        "all_frames": false,
+        "world": "ISOLATED",
+        "run_at": "document_idle"
+      }
+    ],
+    "icons": {
+      "16": "icon-16.png",
+      "32": "icon-32.png",
+      "48": "icon-48.png",
+      "128": "icon-128.png"
+    },
+    "background": {
+      "service_worker": "worker.js",
+      "type": "module"
+    },
+    "side_panel": {
+      "default_path": "panel.html"
+    },
+    "action": {
+      "default_title": "Kattnip",
+      "default_icon": {
+        "16": "icon-16.png",
+        "32": "icon-32.png"
+      }
+    },
+    "commands": {
+      "_execute_action": {
+        "suggested_key": {
+          "default": "Alt+Shift+K"
+        },
+        "description": "Open Kattnip"
+      }
+    }
+  },
+  "editor": {
+    "publisher": "local-practice",
+    "name": "kattis-engine",
+    "capabilities": {
+      "untrustedWorkspaces": {
+        "supported": false
+      },
+      "virtualWorkspaces": {
+        "supported": false
+      }
+    },
+    "extensionKind": [
+      "ui"
+    ],
+    "engines": {
+      "vscode": "^1.90.0"
+    },
+    "activationEvents": [
+      "onLanguage:cpp"
+    ],
+    "main": "./extension.js"
+  },
+  "fields": [
+    "name",
+    "displayName",
+    "version",
+    "publisher",
+    "description",
+    "private",
+    "icon",
+    "engines",
+    "extensionKind",
+    "capabilities",
+    "main",
+    "categories",
+    "activationEvents",
+    "contributes"
+  ],
+  "contributes": [
+    "viewsContainers",
+    "views",
+    "commands",
+    "menus",
+    "configuration"
+  ]
+}

@@ -1,0 +1,81 @@
+@font-face{font-family:Inter;src:url(fonts/inter/InterMedium.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Instrument Sans Variable';src:url(fonts/instrument-sans/InstrumentSans.woff2) format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url(fonts/ibm-plex-mono/IBMPlexMono.woff2) format('woff2');font-weight:400;font-display:swap}
+:root{color-scheme:dark;--orange:#ff681d;--ink:#f8f8f8;--dim:#c6c6c6;--line:#303030;--gutter:clamp(16px,5vw,56px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;padding:0;background:#080808;color:var(--ink);font:500 15px/1.5 Inter,sans-serif;overflow-wrap:anywhere}
+header{display:flex;align-items:center;gap:16px;min-height:62px;border-bottom:1px solid var(--line);padding:12px var(--gutter)}
+header span,.stage,.problem>span{font:600 16px/1.35 'Instrument Sans Variable',sans-serif;color:var(--orange)}
+header strong{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:500}
+header button,.back{font-size:14px;color:var(--dim);padding:7px 3px;margin-left:auto}
+main{width:min(680px,100% - 2 * var(--gutter));margin:clamp(25px,11vh,118px) auto 48px}
+main.problem{margin-top:clamp(22px,6vh,58px)}
+article{white-space:pre-wrap;line-height:1.75}
+h1{font:600 clamp(23px,3.7vw,34px)/1.23 'Instrument Sans Variable',sans-serif;letter-spacing:-.025em;margin:12px 0 30px;text-wrap:balance}
+.trace{background:#161616;border:1px solid var(--line);border-radius:20px;padding:4px clamp(16px,4vw,26px)}
+section{display:grid;grid-template-columns:clamp(90px,17vw,125px) 1fr;gap:10px;align-items:center;padding:18px 0}
+section+section{border-top:1px solid var(--line)}
+section>span{font-size:14px;line-height:20px;color:var(--dim)}
+.values{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+code{position:relative;min-width:2.45em;max-width:100%;padding:8px 10px;border-radius:10px;background:#282828;
+  color:var(--ink);font:400 clamp(16px,2.6vw,21px)/1.35 'IBM Plex Mono',monospace;text-align:center}
+code[aria-current]{background:#381f11;color:#ff9058;box-shadow:inset 0 0 0 2px var(--orange)}
+code[aria-current]::after{content:'';position:absolute;bottom:-7px;left:calc(50% - 4px);border:4px solid transparent;
+  border-top:0;border-bottom:5px solid var(--orange)}
+.actions,.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.actions{justify-content:space-between;margin-top:26px}
+.controls{margin-left:auto}
+.controls label{padding-right:4px}
+.controls #format:empty{display:none}
+.controls #format{flex-basis:100%}
+.back{margin-left:0;padding:8px}
+button,input{scroll-margin-block:10px;font:inherit;color:inherit;background:none;border:none;border-radius:12px;cursor:pointer;min-height:39px}
+button:hover{color:white;background:#222}
+.primary,.choice{padding:10px 22px;min-width:86px}
+.primary{color:#121212;background:var(--orange)}
+.primary:hover{background:#ff8b52;color:#000}
+.choice{background:#292929}
+.choice:hover{background:#3a3a3a}
+button:disabled{background:#282828;color:#b5b5b5;cursor:default}
+input{min-width:0;width:110px;border:1px solid #777;padding:9px 12px;background:#191919;cursor:text}
+input::placeholder{color:#c6c6c6}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+@media(max-width:450px){
+  header{gap:8px;flex-wrap:wrap}
+  header strong{order:3;flex-basis:100%;font-size:14px}
+  section{grid-template-columns:1fr;padding:14px 0}
+  .controls{gap:8px}
+  .primary,.choice{min-width:64px;padding:9px 15px}
+  input{width:90px}
+}
+@media(max-height:640px){
+  main{margin:20px auto}
+  h1{margin:8px 0 16px}
+  section{padding:12px 0}
+  .actions{margin-top:18px}
+}
+@media(max-width:450px) and (min-width:270px){
+  .trace{padding-inline:10px}
+  section{grid-template-columns:72px minmax(0,1fr);gap:6px}
+  code{min-width:2.1em;padding-inline:6px}
+  .values{gap:5px}
+  .actions,.controls{gap:6px}
+  .back{padding-inline:2px}
+}
+@media(forced-colors:active){code[aria-current]{outline:2px solid Highlight}button{border:1px solid ButtonText}}
+
+main#lesson{margin-block:clamp(14px,4vh,44px);max-width:39rem}
+main#lesson .stage{color:var(--dim);font-size:14px}
+main#lesson h1{font-size:clamp(19px,3.5vw,27px);line-height:1.36}
+main#lesson :is(.controls,button){max-width:100%;overflow-wrap:anywhere;white-space:normal}
+main#lesson .primary{background:#ececec;color:#141414}
+@media(forced-colors:active){main#lesson button{border:1px solid ButtonText}}
+
+
+/* 022 · Keep corresponding values aligned when a trace wraps. */
+#lesson .trace section{min-width:0}
+#lesson .trace .values{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--trace-cell,5ch)),1fr));gap:10px 6px;min-width:0}
+#lesson .trace .values code{min-width:0;overflow-wrap:anywhere;white-space:normal;text-align:center}
+#lesson .trace section>span{overflow-wrap:anywhere;line-height:1.4}
+#lesson .controls button{min-height:42px}

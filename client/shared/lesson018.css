@@ -1,0 +1,67 @@
+.kn-lesson{
+  --kl-mono:var(--mono,'IBM Plex Mono',monospace);
+  container-type:inline-size;box-sizing:border-box;width:100%;max-width:440px;min-width:0;
+  margin-inline:auto;text-align:left;overflow-wrap:anywhere;color:#f8f8f8;
+  font:400 15px/22px var(--kn-ui-text,'Portfolio Inter',sans-serif);
+  letter-spacing:normal;font-optical-sizing:auto;
+}
+.kn-lesson *{box-sizing:border-box}
+.kn-lesson .kl-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;
+  color:#ccc;font-size:13px;line-height:19px;font-weight:450;margin-bottom:12px}
+.kn-lesson h2,.kn-lesson h3{margin:0 0 12px;font:550 24px/1.17 var(--sans,'Instrument Sans Variable',sans-serif);color:#fff;letter-spacing:-.035em;text-wrap:balance}
+.kn-lesson h3{font:550 15px/21px var(--kn-ui-text,'Portfolio Inter',sans-serif);letter-spacing:normal}
+.kn-lesson h2:focus{outline:none}
+.kn-lesson.kn-lesson p{margin:10px 0 14px;color:#e2e2e2;font:inherit;letter-spacing:normal}
+.kn-lesson button{
+  display:flex;justify-content:center;align-items:center;cursor:pointer;min-width:0;
+  font:500 14px/20px var(--kn-ui-text,'Portfolio Inter',sans-serif);letter-spacing:normal;
+  padding:6px 0;min-height:32px;border:0;color:#eee;background:transparent;text-align:center
+}
+.kn-lesson .kl-action{width:100%;min-height:42px;padding:9px 13px;margin:9px 0;border-radius:21px;background:#292929}
+.kn-lesson .kl-action:hover{background:#383838}
+.kn-lesson .kl-action.kl-primary{background:#f8f8f8;color:#080808}
+.kn-lesson .kl-primary:hover{background:#e5e5e5}
+.kn-lesson .kl-link,.kn-lesson .kl-ask{color:#ff9b66}
+.kn-lesson :is(.kl-link,.kl-ask):hover{text-decoration:underline;text-underline-offset:3px;color:#ffb18a}
+.kn-lesson .kl-pause{margin:6px auto 0}
+.kn-lesson button:focus-visible{outline:2px solid #ff864e;outline-offset:2px}
+.kn-lesson .kl-feedback:not(:empty){display:block;color:#ffcaae;font-size:14px;line-height:20px;margin-block:12px}
+.kn-lesson .kl-buffer,.kn-lesson .kl-diff{background:#161616;border-radius:12px;padding:12px 14px;margin:14px 0}
+.kn-lesson .kl-tab{color:#ddd;border-bottom:1px solid #3b3b3b;font-size:13px;line-height:19px;padding-bottom:7px;margin-bottom:10px}
+.kn-lesson pre,.kn-lesson .kl-code{color:#f8f8f8;font:400 14px/21px var(--kl-mono);letter-spacing:normal}
+.kn-lesson pre{margin:0;border:0;background:transparent;padding:0;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+.kn-lesson strong,.kn-lesson mark{font:inherit;color:#ffac81;background:transparent}
+.kn-lesson .kl-buffer mark{background:#ff681d12}
+.kn-lesson .kl-diff p:last-child{margin-bottom:0}
+.kn-lesson .kl-ask{gap:8px;flex-wrap:wrap}
+.kn-lesson .kl-ask canvas{width:48px;height:48px}
+@container(max-width:220px){
+  .kn-lesson h2{font-size:21px}
+  .kn-lesson .kl-buffer,.kn-lesson .kl-diff{padding:10px}
+  .kn-lesson pre{font-size:13px;line-height:20px}
+}
+@media(forced-colors:active){
+  .kn-lesson .kl-action{border:1px solid ButtonText}
+  .kn-lesson button:focus-visible{outline-color:Highlight}
+}
+/* Standalone walkthrough. Existing navigation and artwork keep their layout. */
+.kn-walkthrough{margin:auto;background:#0e0e0e;color:#f8f8f8;width:min(100% - 24px,510px);
+  max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;padding:18px clamp(16px,4vw,34px) 28px;
+  border:1px solid #ffffff21;border-radius:22px;box-sizing:border-box}
+.kn-walkthrough::backdrop{background:#000a;backdrop-filter:blur(10px)}
+body:has(.kn-walkthrough[open]){overflow:hidden}
+.kl-caption{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#ccc;
+  font:500 13px/19px var(--kn-ui-text,'Portfolio Inter',sans-serif);letter-spacing:normal;
+  border-bottom:1px solid #ffffff24;margin-bottom:12px;padding-bottom:10px}
+.kl-close{padding:0;width:32px;height:32px;border:0;background:none;color:#eee;font:400 22px/1 sans-serif;cursor:pointer}
+.kl-close:focus-visible{outline:2px solid #ff884b}
+@media(max-width:740px){
+  .site-header nav.primary-nav:has(#tutorial-trigger:not([hidden])){display:flex;width:auto;order:initial;flex:0 0 auto}
+  .site-header nav.primary-nav :is(.nav-tour,#about-trigger){display:none}
+}
+
+.kn-lesson p.kl-note{font-size:13px;line-height:18px;color:#ccc;margin:4px 0 14px}
+.kn-lesson .kl-spoken{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.kn-lesson .kl-buffer .kl-literal{display:inline-block;max-width:100%;white-space:pre;vertical-align:bottom;overflow:auto}
+.kn-lesson .kl-buffer pre{padding-left:1.5ch;text-indent:-1.5ch}
+.kn-lesson .kl-buffer .kl-literal{text-indent:0}

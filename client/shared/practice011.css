@@ -1,0 +1,239 @@
+/* Practice · statement, source and checks share one reading line. */
+body:has(.workspace):not(.cases-first) .site-header,
+body:not(.cases-first) .page:has(.workspace) {
+  --edge:var(--inner);
+  max-width:none;
+  padding-inline:var(--edge);
+}
+body:not(.cases-first) .page:has(.workspace){padding-top:clamp(18px,4.5vh,52px)}
+.workspace {
+  display:grid;
+  grid-template-columns:minmax(245px,26%) minmax(0,1fr);
+  gap:clamp(24px,3.4vw,58px);
+}
+.workspace .solve-stack {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:12px clamp(20px,2.3vw,40px);
+  align-items:start;
+}
+.workspace .solve-stack>*{min-width:0}
+.workspace :is(.run-report,.evaluation,.editor-card){grid-column:1}
+.cases-first .workspace .solve-stack{display:none}
+
+/* Give symbols their mathematical weight without changing the specification. */
+.workspace .card.problem-card{padding:0;margin:0}
+.workspace .problem-card h1{
+  font:500 clamp(38px,3.55vw,58px)/1.02 var(--sans);
+  letter-spacing:-.063em;
+  text-wrap:balance;
+  margin:0 0 clamp(22px,3vh,32px);
+}
+.workspace .problem-card .statement p,.workspace .problem-card>p{
+  font:400 clamp(15px,1.06vw,17px)/1.61 var(--sans);
+  color:#ddd;
+  letter-spacing:-.009em;
+  margin:0 0 .8em;
+  text-wrap:pretty;
+}
+.problem-card .statement p:empty{display:none}
+.problem-card var{font:italic 1.18em/1 Georgia,serif;color:white}
+.workspace .problem-card .limits{margin:20px 0 26px;border-block:1px solid #242424}
+.workspace .problem-card summary,.practice-tools summary{
+  display:flex;align-items:center;justify-content:space-between;
+  list-style:none;
+  cursor:pointer;
+  font:500 14px/1.25 var(--sans);
+  color:#d5d5d5;
+  letter-spacing:-.01em;
+  min-height:44px;
+}
+.workspace summary::-webkit-details-marker{display:none}
+.workspace summary svg{color:#aaa;transition:transform .25s ease,color .16s}
+.workspace summary:hover svg,.workspace summary:focus-visible svg{color:var(--accent)}
+.workspace :is(.limits,#practice-preferences)[open] summary svg{transform:rotate(-180deg)}
+.workspace .limits>div{padding-bottom:15px}
+.workspace .limits p{font:14px/1.65 var(--sans);margin:0;color:#c9c9c9}
+.workspace .problem-card h2{font:500 20px/1.14 var(--sans);letter-spacing:-.04em;margin:0 0 15px}
+.workspace .sample{gap:0;border-radius:14px;background:#121212;padding:14px 0 18px}
+.workspace .sample>div{padding-inline:clamp(12px,1.1vw,18px);border-radius:0}
+.workspace .sample>div+div{border-left:1px solid #292929}
+.workspace .example-title{display:flex;align-items:center;justify-content:space-between}
+.workspace .sample h3{font:500 13px var(--sans);letter-spacing:-.01em;text-transform:none;margin:0;color:#bdbdbd}
+.workspace .sample pre{color:white;font:14px/1.56 var(--mono);overflow:auto;white-space:pre}
+.workspace .copy-wrap{position:relative;display:inline-flex}
+.workspace .copy-control,.edit-keys summary{
+  display:inline-grid;place-items:center;min-height:30px;
+  width:30px;border-radius:7px;color:#aaa;cursor:pointer;
+}
+.workspace .copy-control:hover,.edit-keys summary:is(:hover,:focus-visible){background:#ffffff13;color:white}
+.workspace .copy-result{
+  position:absolute;bottom:100%;right:0;
+  background:#2b2b2b;color:white;
+  font:12px var(--sans);text-transform:none;letter-spacing:0;
+  padding:5px 9px;white-space:nowrap;border-radius:6px;
+}
+.workspace .editor-heading .copy-result{inset:4px 36px auto auto}
+.workspace .copy-result:empty{display:none}
+.workspace .problem-card .try-example{
+  padding:0 2px;gap:10px;min-height:36px;background:transparent;
+  font:500 14px/1.25 var(--sans);color:#e9e9e9;
+}
+.workspace .try-example:after{
+  content:"";width:11px;height:11px;background:var(--accent);
+  clip-path:polygon(14% 0,100% 0,100% 86%,87% 86%,87% 22%,9% 100%,0 91%,78% 13%,14% 13%);
+}
+.workspace .try-example:hover:not(:disabled){color:var(--accent);background:transparent}
+.workspace .problem-card .lab{margin-top:12px}
+.workspace #personal-cases{margin-top:32px}
+.workspace #personal-cases p{font-size:14px}
+.workspace #personal-cases .case-row textarea{font:13px/1.4 var(--mono)}
+
+/* One surface, with a file tab, the native textarea, and a quiet status strip. */
+.workspace .card.editor-card{border-radius:16px;background:#121212;padding:0}
+.workspace .editor-card .editor-heading{padding:10px 13px 10px 18px;background:#161616}
+.workspace .editor-heading .cpp-tab{
+  font:13px/1.25 var(--mono);color:#fff;
+  display:inline-flex;align-items:center;gap:12px;cursor:text;
+}
+.workspace .editor-heading .cpp-tab:before{display:none}
+.workspace .cpp-tab svg{color:var(--accent)}
+.workspace #code{height:clamp(390px,62vh,790px);resize:vertical}
+.buffer #code,.buffer .ink-source{tab-size:var(--indent,4)}
+.active-source-line{display:none;position:absolute;height:22px;inset-inline:40px 0;background:#ffffff09;pointer-events:none}
+.buffer:focus-within .active-source-line:not([hidden]){display:block}
+.workspace #code:focus-visible{box-shadow:inset 2px 0 var(--accent)}
+.workspace .editor-foot{
+  position:relative;display:flex;align-items:center;gap:18px;min-height:42px;
+  background:#121212;padding:4px 14px;
+  color:#b6b6b6;font:11px/1.2 var(--mono);letter-spacing:0;
+}
+.sr-key{
+  position:absolute;width:1px;height:1px;overflow:hidden;
+  clip-path:inset(50%);white-space:nowrap;
+}
+.edit-keys{margin-right:auto}
+.edit-keys dl{
+  position:absolute;z-index:6;left:10px;bottom:100%;
+  padding:12px 17px;margin:0;background:#232323;color:#e9e9e9;
+  box-shadow:0 12px 40px #0008;border-radius:12px;
+  width:min(300px,calc(100% - 20px));font:13px/1.4 var(--sans);
+}
+.edit-keys dl>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;padding:6px 0}
+.edit-keys dd{margin:0}
+.edit-keys kbd{font:11px/1.5 var(--mono);color:#ffc5a7;background:#171717;padding:3px 6px;border-radius:5px}
+.workspace .editor-foot select{
+  font:inherit;color:inherit;letter-spacing:0;cursor:pointer;
+  padding:4px 2px 4px 7px;background:#121212;
+}
+.workspace .editor-foot select:hover{color:#fff;background:#232323}
+.workspace .editor-foot select:focus-visible,.workspace .copy-control:focus-visible{outline-offset:1px}
+
+/* Independent local and model checks. Narrow layouts keep their visual order. */
+.practice-tools .switches,.practice-tools .controls{
+  display:flex;flex-flow:column;align-items:stretch;gap:2px;padding:16px 0;
+}
+.practice-tools .switches{margin-top:16px;border-block:1px solid #242424}
+.practice-tools .switches>label,.practice-tools .controls .toggle{
+  flex-direction:row-reverse;justify-content:space-between;align-items:center;
+  min-height:36px;color:#d7d7d7;font:450 14px/1.3 var(--sans);letter-spacing:-.01em;
+}
+.practice-tools label:hover{color:white}
+.check-result .measure,.check-result .finding,.check-result .advice,.practice-tools .analysis-status,.practice-tools .note{
+  font:13px/1.5 var(--sans);letter-spacing:0;color:#ccc;
+  padding:0;margin:12px 0;overflow-wrap:anywhere;
+}
+.practice-tools .analysis-status{color:#ffbc97}
+.check-result .meter{width:100%;margin:8px 0;border-radius:8px;height:7px}
+.check-result :is(.measure,.finding,.advice):empty,.workspace .run-report:not(:has(>:not(:empty))){display:none}
+.practice-tools #practice-preferences .controls{padding:0}
+.practice-tools #practice-preferences .note{margin:0}
+.workspace .run-report .status{font:14px/1.5 var(--sans);margin:6px 0;color:#ccc}
+.workspace .run-report #temporary-evidence:not(:empty){padding:14px 0}
+.workspace .evaluation{overflow-wrap:anywhere}
+
+@media(max-width:1090px){
+  .workspace{grid-template-columns:minmax(235px,33%) minmax(0,1fr)}
+  .workspace .solve-stack{grid-template-columns:minmax(0,1fr)}
+  .workspace #code{height:clamp(320px,45vh,530px)}
+}
+@media(max-width:790px){
+  body:not(.cases-first) .page:has(.workspace),body:has(.workspace):not(.cases-first) .site-header{--edge:clamp(14px,4.5vw,26px)}
+  body:not(.cases-first) .page:has(.workspace){padding-top:14px}
+  .workspace{display:block}
+  .workspace .card.problem-card{margin-bottom:32px}
+  .workspace .problem-card h1{font-size:clamp(32px,8vw,43px);text-wrap:initial;margin-bottom:17px}
+  .workspace .problem-card .limits{margin:14px 0 22px}
+  .workspace .editor-foot{gap:10px;padding-inline:8px;font-size:10px}
+  .workspace .sample{padding:10px 0 14px}
+  .workspace .sample>div{padding-inline:12px}
+  .practice-tools .switches>label,.practice-tools .controls .toggle{min-height:44px}
+  .workspace #code{height:clamp(300px,48svh,490px)}
+}
+@media(prefers-reduced-motion:reduce){.workspace summary svg{transition:none}}
+@media(forced-colors:active){
+  .active-source-line{visibility:hidden}
+  .workspace .editor-foot select,.practice-tools .button,.workspace .copy-control{border:1px solid ButtonText}
+}
+/* The entire working area belongs to the draft. Settings and saved
+   checkpoints occupy the same menu only when explicitly requested. */
+.workspace .card.editor-card{overflow:visible}
+.workspace .editor-card .editor-heading{
+ display:flex;align-items:center;flex-wrap:wrap;gap:7px;
+ border-radius:16px 16px 0 0;padding:7px 10px 7px 17px
+}
+.workspace .editor-foot{border-radius:0 0 16px 16px}
+.workspace .practice-tools,.workspace .editor-actions{
+ display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;
+ gap:8px;padding:0;margin:0
+}
+.workspace .practice-tools{margin-left:auto;position:relative;max-width:100%}
+.workspace .editor-actions{flex:1;min-width:0}
+.workspace .practice-tools .button{
+ display:flex;align-items:center;gap:7px;white-space:nowrap;min-height:37px;padding:8px 14px;
+ margin:0;border-radius:9px;font:500 14px/1.2 var(--sans)
+}
+.workspace .practice-tools .editor-actions button:is(.run-check,.personal-run){
+ background:#ff681d;color:#080808;font-weight:570
+}
+.workspace .practice-tools .editor-actions button:is(.run-check,.personal-run):hover:not(:disabled){background:#ff874b}
+.workspace .practice-tools .editor-actions .button.primary{background:transparent;color:#ddd}
+.workspace .practice-tools .run-check svg{width:14px;height:14px;fill:currentColor}
+.workspace .practice-tools #practice-preferences>summary{
+ display:grid;place-items:center;min-width:40px;min-height:40px;border-radius:8px;letter-spacing:.1em
+}
+.workspace .practice-tools #practice-preferences[open]>summary,.practice-tools #practice-preferences>summary:hover{
+ background:#2a2a2a
+}
+.options-sheet{
+ position:absolute;top:calc(100% + 7px);right:0;z-index:32;max-height:min(550px,60svh);
+ overflow:auto;width:min(322px,calc(100vw - var(--dock) - 48px));padding:20px;
+ background:#1d1d1d;color:#ddd;border-radius:14px;box-shadow:0 16px 44px #0009
+}
+.workspace .options-sheet h2{font:500 17px/1.3 var(--sans);letter-spacing:-.03em;margin:0 0 8px}
+.workspace .options-sheet .switches{margin:0 0 16px;padding:0 0 12px;border-top:0}
+.workspace .options-sheet label:before{display:none}
+.options-sheet .all-attempts{display:inline-block;margin-top:8px;font:14px var(--sans)}
+.options-sheet .card.evaluation{margin:10px 0 0;padding:14px 0 0;border-top:1px solid #383838}
+.options-sheet .timeline{display:flex;flex-wrap:wrap;gap:10px}
+.options-sheet :is(.hash,.judge,.timeline small){font-size:10px}
+.workspace .check-result:not(:has(.measure:not(:empty),.advice:not(:empty),.finding:not(:empty))){display:none}
+.workspace .check-result{container-type:inline-size}
+.workspace .check-result .measure{font:500 16px/1.4 var(--sans);color:#eee;margin:6px 0}
+.workspace .check-result .meter{display:block;width:min(100%,310px);height:4px;margin:8px 0}
+.workspace .check-result .finding{white-space:pre-wrap}
+.check-result .witness-title{margin:0 0 12px;color:#fdb28b}
+.workspace .check-result .example-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.workspace .check-result .example-grid>div{min-width:0}
+.workspace .check-result .example-grid h4{margin:0;font:500 13px/1.4 var(--sans);text-transform:none;letter-spacing:0}
+.workspace .check-result .example-grid pre{max-height:150px;overflow:auto;margin:6px 0}
+@container(max-width:510px){.workspace .check-result .example-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px){
+ .workspace .editor-card .editor-heading{padding:8px 9px}
+ .workspace .practice-tools{width:100%;justify-content:space-between}
+ .workspace .practice-tools .editor-actions{justify-content:flex-start}
+ .workspace .practice-tools .button{min-height:42px;padding:8px 11px;font-size:13px}
+ .workspace .practice-tools .button.primary{padding-inline:3px}
+ .workspace .options-sheet {padding:16px}
+ .workspace .editor-foot{gap:6px}
+}

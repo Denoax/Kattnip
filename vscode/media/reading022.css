@@ -1,0 +1,17 @@
+/* Served from both packaged readers. Paths resolve inside the extension. */
+@font-face{font-family:KattnipText;src:url('./fonts/inter/Inter_400Regular.ttf');font-weight:400;font-display:swap}
+@font-face{font-family:KattnipText;src:url('./fonts/inter/InterMedium.woff2');font-weight:500 600;font-display:swap}
+@font-face{font-family:KattnipSample;src:url('./fonts/dm-mono/DMMono_400Regular.ttf');font-display:swap}
+:root{--kn-text:KattnipText,Inter,system-ui,sans-serif;--kn-data:KattnipSample,monospace;--kn-lead:#f5f5f4;--kn-support:#c2c3c5;--kn-quiet:#292b2d;--kn-unit:4px;--kn-gap:12px;--kn-inset:clamp(10px,4.5vw,20px);--kn-target:44px;--kn-ring:#ff975b}
+body :is(#statement,#reader),body :is(#statement,#reader) :is(p,li,dd),body :is(.kn-answer,.kn-explanation){font:400 16px/1.5625 var(--kn-text);letter-spacing:normal;color:var(--kn-lead);overflow-wrap:anywhere}
+body :is(#statement,#reader) :is(pre,code){font:400 14px/1.55 var(--kn-data);letter-spacing:normal}
+body.practice-panel #statement pre{font:400 14px/22px var(--kn-data)}
+body :is(#statement,#reader) pre{white-space:pre;overflow-x:auto;max-width:100%;box-sizing:border-box;overflow-wrap:normal}
+body :is(button,a,summary):focus:not(:focus-visible){outline:none}
+body :is(button,a,summary,input,textarea,select):focus-visible{outline:2px solid var(--kn-ring);outline-offset:2px}
+@media(forced-colors:active){
+ :root{--kn-ring:Highlight}
+ body :is(button,summary,input,textarea,select){border:1px solid ButtonText!important}
+ body :is(button,a,summary,input,textarea,select):focus-visible{outline:2px solid Highlight!important}
+}
+@media(prefers-reduced-motion:reduce){:root *{scroll-behavior:auto!important}}

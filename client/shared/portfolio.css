@@ -1,0 +1,53 @@
+:root,body.practice-panel{
+ --kn-smoke:radial-gradient(ellipse 135% 58% at 8% -8%,rgb(255 255 255/.155),rgb(235 235 235/.041) 48%,transparent 83%),linear-gradient(110deg,rgb(24 24 24/.8),rgb(12 12 12/.71) 57%,rgb(6 6 6/.77));
+ --kn-depth:0 16px 54px #0006;
+ --kn-optics:blur(24px) saturate(.08);
+}
+@supports not (backdrop-filter:blur(1px)){:root,body.practice-panel{--kn-smoke:linear-gradient(123deg,#252525,#101010 74%)}}
+@media(forced-colors:none){
+ .dock:has(.drawer-content),body #drawer,body.practice-panel .panel-menu,body.practice-panel .panel-header .ke-sheet,
+ body #splash .pair-welcome,body .ke-link .start-pane:not(.site-header *),body .kn-identity>div{
+  background:var(--kn-smoke);backdrop-filter:var(--kn-optics);box-shadow:var(--kn-depth);border:none;
+ }
+}
+.kn-library,.kn-identity{display:flex;flex-direction:column;gap:4px;flex:none;min-width:0;max-width:100%;color:#eee;font:500 14px/1.35 "Instrument Sans Variable",sans-serif}
+.kn-library>input,.kn-search{border:none;color:#fff;padding:11px 12px;width:100%;min-width:0;box-sizing:border-box;border-radius:12px;background:#ffffff10;font:inherit}
+.kn-library>input::placeholder,.kn-search::placeholder{color:#c0c0c0}
+.kn-library>div{padding-left:10px;overflow:auto;max-height:min(27vh,270px)}
+.kn-library [hidden],.kn-identity [hidden]{display:none!important}
+body :is(.kn-library,.kn-identity) button,body #drawer :is(.kn-library,.kn-identity) button{
+ display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:6px;line-height:1.25;font:inherit;
+ margin:0;width:100%;max-width:100%;padding:8px;min-height:40px;white-space:normal;overflow-wrap:anywhere;
+ background:none;border:none;box-shadow:none;color:#eee;border-radius:10px;cursor:pointer
+}
+body :is(.kn-library,.kn-identity) button:is(:hover,:focus-visible,[aria-current]){background:#ffffff16}
+body :is(.kn-library,.kn-identity) :focus-visible,body .pair-options button:focus-visible{outline:2px solid #ff681d;outline-offset:-2px}
+body .kn-library button[aria-current]:before{content:'';height:14px;width:3px;flex:none;background:#ff681d;border-radius:3px}
+.kn-folder:after,.kn-identity>button:after{content:'⌄';margin-left:auto}
+.kn-folder[aria-expanded=true]:after,.kn-identity>button[aria-expanded=false]:after{transform:rotate(180deg)}
+.kn-identity{margin-top:auto;gap:8px}
+.kn-identity>div{padding:5px;border-radius:16px}
+.kn-identity>button:before{content:'';width:22px;height:22px;flex:none;border-radius:50%;background:radial-gradient(circle at 50% 82%,#bbb 24%,transparent 27%),radial-gradient(circle at 50% 35%,#bbb 17%,#333 20%)}
+body .pair-options{display:flex;flex-wrap:wrap;gap:0;padding:3px;width:100%;box-sizing:border-box;background:#08080880;border-radius:20px;justify-content:center}
+body .pair-options button,body.practice-panel .ke-sheet .pair-options button{display:flex;justify-content:center;align-items:center;flex:1 1 max-content;background:none;margin:0;color:#ddd;box-shadow:none;min-height:34px;line-height:1.25;min-width:0;border:0;padding:6px 8px;font-size:13px;border-radius:20px;cursor:pointer}
+body .pair-options button[aria-pressed=true],body.practice-panel .ke-sheet .pair-options button[aria-pressed=true]{background:#343434;color:#fff}
+@media(forced-colors:active){body .pair-options button[aria-pressed=true]{outline:2px solid Highlight}}
+/* Layered pools of light sampled by a single stationary halftone grid. */
+.kn-dots{position:fixed;pointer-events:none;inset:52px 0 0;background:
+ radial-gradient(ellipse 32% 28% at 44% 20%,#eaeaea 1%,#747474 36%,transparent 82%),
+ radial-gradient(ellipse 51% 35% at 12% 80%,#969696,#222 62%,transparent 82%),
+ radial-gradient(ellipse 51% 45% at 67% 89%,#ddd,transparent 65%),
+ radial-gradient(ellipse 23% 30% at 91% 66%,#555,transparent),
+ radial-gradient(ellipse at center,#000 35%,#222 77%,#000);
+ mask-image:radial-gradient(circle,#000 0 1.3px,transparent 1.9px),linear-gradient(transparent,#000 14%,#000 85%,transparent);
+ mask-size:5px 5px,100% 100%;mask-composite:intersect;
+}
+
+#kn-portfolio-error{position:fixed;inset:auto 12px 14px auto;max-width:calc(100vw - 24px);z-index:9999;padding:12px;background:#222;color:white;border-radius:10px;font:500 14px/1.45 "Instrument Sans Variable",sans-serif}
+#kn-portfolio-error a{color:#ff874b}
+.kn-identity.kn-profile>button:before{display:none}
+.kn-identity.kn-profile>button canvas,.identity-trigger canvas{display:block;width:24px;height:24px;flex:none;border-radius:50%}
+.kn-identity.kn-profile>button span{overflow-wrap:anywhere;min-width:0}
+.kn-identity .kn-profile-details{font-size:13px;line-height:1.45;padding:6px 8px 10px;color:#cacaca;overflow-wrap:anywhere;white-space:pre-line}
+.kn-identity .kn-profile-details strong{color:#fff;display:block}
+.kn-identity .kn-profile-details a{display:block;color:#ff874b}

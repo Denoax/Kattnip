@@ -1,0 +1,104 @@
+{
+  "name": "kattis-engine",
+  "displayName": "Kattnip",
+  "pricing": "Free",
+  "homepage": "https://denoax.github.io/Kattnip/",
+  "keywords": ["kattnip", "kattis", "icpc", "C++", "competitive programming", "sample tests"],
+  "version": "0.23.0",
+  "publisher": "local-practice",
+  "description": "Open Kattis problems in VS Code and compare C++20 sample results. Requires the Chromium reader and local service on Linux x86-64.",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "icon": "media/brand.png",
+  "engines": { "vscode": "^1.147.0" },
+  "extensionKind": ["ui"],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": false },
+    "virtualWorkspaces": { "supported": false }
+  },
+  "main": "./extension.js",
+  "categories": ["Education", "Programming Languages"],
+  "activationEvents": ["onLanguage:cpp"],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [{"id":"kattis-engine","title":"Kattnip","icon":"media/icon.svg"}]
+    },
+    "views": {
+      "kattis-engine": [{"id":"kattisEngine.inspector","name":"Kattnip","type":"webview","contextualTitle":"Kattnip"}]
+    },
+    "commands": [
+      {"command":"kattisEngine.importObservation","category":"Kattnip","title":"Import Local Failure…"},
+      {"command":"kattisEngine.clearObservation","category":"Kattnip","title":"Clear Local Failure"},
+      {"command":"kattisEngine.accountConnect","category":"Kattnip","title":"Use Existing Kattis Configuration"},
+      {"command":"kattisEngine.accountManual","category":"Kattnip","title":"Connect Kattis with Username and Token…"},
+      {"command":"kattisEngine.accountChoose","category":"Kattnip","title":"Choose Kattis Configuration…"},
+      {"command":"kattisEngine.accountRefresh","category":"Kattnip","title":"Verify Kattis Account Again"},
+      {"command":"kattisEngine.accountUnlink","category":"Kattnip","title":"Unlink Kattis Here"},
+      {"command":"kattisEngine.accountImport","category":"Kattnip","title":"Import Selected Profile Data…"},
+      {"command":"kattisEngine.accountWeb","category":"Kattnip","title":"Sign in at Kattis"},
+      {"command":"kattisEngine.accountProfile","category":"Kattnip","title":"Open Profile"},
+      {"command":"kattisEngine.accountCancel","category":"Kattnip","title":"Stop Kattis Request"},
+      {"command":"kattisEngine.importVerdict","category":"Kattnip","title":"Import Kattis Result…"},
+      {"command":"kattisEngine.openReceipt","category":"Kattnip","title":"Open Submission at Kattis"},
+      {"command":"kattisEngine.refreshModels","category":"Kattnip","title":"Refresh Configured Models"},
+      {"command":"kattisEngine.coachDiagnosis","category":"Kattnip","title":"Explain Submitted Revision…"},
+      {"command":"kattisEngine.coachReproduce","category":"Kattnip","title":"Check Submitted Revision Locally"},
+      {"command":"kattisEngine.coachCancel","category":"Kattnip","title":"Cancel AI Request"},
+      {"command":"kattisEngine.sidebar","category":"Kattnip","title":"Show Kattnip Sidebar"},
+      {"command":"kattisEngine.problem","category":"Kattnip","title":"Open Kattis Problem or File"},
+      {"command":"kattisEngine.statement","category":"Kattnip","title":"Read Problem Statement"},
+      {"command":"kattisEngine.cases","category":"Kattnip","title":"Edit Personal Cases"},
+      {"command":"kattisEngine.submitDirect","category":"Kattnip","title":"Review & Submit to Kattis"},
+      {"command":"kattisEngine.draft","category":"Kattnip","title":"Start a Draft"},
+      {"command":"kattisEngine.fromFile","category":"Kattnip","title":"Choose Problem from File"},
+      {"command":"kattisEngine.preflight","category":"Kattnip","title":"Check Work Before Update"},
+      {"command":"kattisEngine.changeMapping","category":"Kattnip","title":"Change Problem for This File"},
+      {"command":"kattisEngine.folder","category":"Kattnip","title":"Change Draft Folder"},
+      {"command":"kattisEngine.challenge","category":"Kattnip","title":"Start a Timed Challenge"},
+      {"command":"kattisEngine.coachHint","category":"Kattnip","title":"Hint About This File"},
+      {"command":"kattisEngine.classroom","category":"Kattnip","title":"Open Classroom"},
+      {"command":"kattisEngine.tutorShow","category":"Kattnip","title":"Ask a Follow-up"},
+      {"command":"kattisEngine.dismissPet","category":"Kattnip","title":"Dismiss Companion"},
+      {"command":"kattisEngine.submit","category":"Kattnip","title":"Open Kattis Submission in Browser"},
+      {"command":"kattisEngine.verdict","category":"Kattnip","title":"Open Official Submission Receipt"},
+      {"command":"kattisEngine.connect","category":"Kattnip","title":"Connect"},
+      {"command":"kattisEngine.account","category":"Kattnip","title":"Kattis Account"},
+      {"command":"kattisEngine.menu","category":"Kattnip","title":"Show Kattnip Menu"},
+      {"command":"kattisEngine.follow","category":"Kattnip","title":"Follow Shared Code Read-Only"},
+      {"command":"kattisEngine.inspect","category":"Kattnip","title":"Inspect Shared Revision"},
+      {"command":"kattisEngine.pull","category":"Kattnip","title":"Open Shared Revision in New C++ Buffer"},
+      {"command":"kattisEngine.bind","category":"Kattnip","title":"Share This C++ Buffer Live"},
+      {"command":"kattisEngine.useFile","category":"Kattnip","title":"Use This C++ File Privately"},
+      {"command":"kattisEngine.insertCpp","category":"Kattnip","title":"Insert C++20 Example"},
+      {"command":"kattisEngine.stop","category":"Kattnip","title":"Stop Sharing This Buffer"},
+      {"command":"kattisEngine.checkPersonal","category":"Kattnip","title":"Run Saved Personal Cases"},
+      {"command":"kattisEngine.cancelCheck","category":"Kattnip","title":"Cancel Local Checks"},
+      {"command":"kattisEngine.check","category":"Kattnip","title":"Run Local Checks"},
+      {"command":"kattisEngine.review","category":"Kattnip","title":"Inspect Local Check Results"},
+      {"command":"kattisEngine.hint","category":"Kattnip","title":"Go to an Analysis Marker"},
+      {"command":"kattisEngine.explain","category":"Kattnip","title":"Explain Selection with Provider…"},
+      {"command":"kattisEngine.web","category":"Kattnip","title":"Copy Public Kattis Link for Chromium"},
+      {"command":"kattisEngine.settings","category":"Kattnip","title":"Change Kattnip Settings"},
+      {"command":"kattisEngine.disconnect","category":"Kattnip","title":"Disconnect"}
+    ],
+    "menus": {
+      "editor/context": [
+        {"command":"kattisEngine.menu","when":"editorLangId == cpp","group":"navigation@15"},
+        {"command":"kattisEngine.explain","when":"editorLangId == cpp && editorHasSelection && config.kattisEngine.ai","group":"navigation@16"}
+      ]
+    },
+    "configuration": {
+      "title":"Kattnip",
+      "properties":{
+        "kattisEngine.sound":{"type":"boolean","default":false,"description":"Play a soft companion sound on click."},
+        "kattisEngine.pet":{"type":"boolean","default":true,"scope":"application","description":"Show the practice companion in your sidebar and synced C++ buffer."},
+        "kattisEngine.roam":{"type":"boolean","default":true,"scope":"application","description":"Allow the companion to look at the active example during a Hint."},
+        "kattisEngine.markers":{"type":"boolean","default":true,"scope":"application","description":"Show local C++ questions on a shared buffer."},
+        "kattisEngine.hover":{"type":"boolean","default":true,"scope":"application","description":"Explain marked ranges on hover."},
+        "kattisEngine.details":{"type":"boolean","default":true,"scope":"application","description":"Include mathematics and resource costs."},
+        "kattisEngine.liveChecks":{"type":"boolean","default":true,"scope":"application","description":"Run isolated checks after synced edits on original exercises or your saved personal cases. This never submits to Kattis."},
+        "kattisEngine.ai":{"type":"boolean","default":false,"scope":"application","description":"Allow local coaching with a preview for each request. Separate hosted selection explanations may carry fees."}
+      }
+    }
+  }
+}

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kattnip</title>
+  <link rel="stylesheet" href="{{base}}/lesson018.css">
+  <script nonce="{{nonce}}" src="{{base}}/lesson018.js" defer></script>
+  <link rel="stylesheet" href="{{base}}/sidebar.css">
+  <link rel="stylesheet" href="{{base}}/dashboard017.css">
+  <link rel="stylesheet" href="{{base}}/practice017.css">
+  <link rel="stylesheet" href="{{base}}/models.css">
+  <link rel="stylesheet" href="{{base}}/portfolio.css">
+  <link rel="stylesheet" href="{{base}}/notices.css">
+  <script nonce="{{nonce}}" src="{{base}}/portfolio.js" defer></script>
+  <script nonce="{{nonce}}" src="{{base}}/credits.js" defer></script>
+  <script nonce="{{nonce}}" src="{{base}}/notices.js" defer></script>
+  <script nonce="{{nonce}}" src="{{base}}/cosmos.js" defer></script>
+  <script nonce="{{nonce}}" src="{{base}}/welcome013.js" defer></script>
+  <script nonce="{{nonce}}" src="{{base}}/pet.js" defer></script>
+  <script nonce="{{nonce}}" src="{{base}}/liquid.js" defer></script>
+  <script nonce="{{nonce}}" src="{{base}}/route022.js" defer></script>
+  <script nonce="{{nonce}}" src="{{base}}/models.js" defer></script>
+  <script nonce="{{nonce}}" src="{{base}}/dashboard017.js" defer></script>
+  <script nonce="{{nonce}}" src="{{base}}/sidebar.js" defer></script>
+  <link rel="stylesheet" href="{{base}}/reader020.css">
+  <script nonce="{{nonce}}" src="{{base}}/reader020.js"></script>
+  <link rel="stylesheet" href="{{base}}/reading022.css">
+</head>
+<body>
+  <div id="sky"><canvas id="galaxy" aria-hidden="true"></canvas></div>
+  <aside id="dock" aria-label="Kattnip shortcuts">
+    <button id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" data-icon="menu"></button>
+    <i class="edge" aria-hidden="true"></i>
+  </aside>
+  <header>
+    <button id="logo" aria-label="Kattnip home"><img src="{{base}}/brand.svg" alt="">Kattnip</button>
+    <span id="link-announcement" role="status" class="visually-hidden"></span>
+  </header>
+  <div id="berth" hidden>
+    <button id="helper" aria-describedby="helpPet" aria-label="Companion"><canvas aria-hidden="true"></canvas></button>
+    <span id="helpPet" class="sr-only">Click me to ask me anything.</span>
+  </div>
+  <section id="tutorial018" aria-label="Hello World tutorial" hidden></section>
+  <main id="main" tabindex="-1">
+    <div id="splash"></div>
+    <section id="desk" hidden>
+      <div class="headline">
+        <button id="problem" data-action="problem" title="Choose a problem"></button>
+        <button id="statement" data-action="statement" aria-label="Open problem statement" title="Open problem statement" data-icon="out"></button>
+      </div>
+      <p id="goal"></p>
+      <div id="ownership">
+        <button id="file" class="file" data-action="inspect"></button>
+        <button id="stop" data-action="stop" class="text">Stop sharing</button>
+      </div>
+      <div id="pages">
+        <button class="text" id="back" data-tab="work" hidden>Back to problem</button>
+        <section id="work" class="page">
+          <div id="clock017" hidden><time role="timer"></time><button class="text" data-action="challengeRetry">Retry</button><button class="text" data-action="challengeEnd">End &amp; reveal</button></div>
+          <div id="result017" role="status" hidden></div>
+          <section id="chat017" aria-label="Hint conversation" hidden></section>
+          <div id="scope" hidden></div>
+          <p id="runnerStatus" class="fine" role="status" hidden></p>
+          <p id="checkIssue" role="status" hidden></p>
+          <section id="coach" aria-label="Guidance" aria-live="polite" hidden></section>
+          <section id="current" aria-label="Current revision">
+            <div id="summary" aria-live="polite">
+              <div class="result">
+                <button id="reading" data-action="review"></button>
+                <button class="terse" id="live" data-toggle="liveChecks"></button>
+              </div>
+              <div id="delta"></div>
+            </div>
+            <div class="flow">
+              <div class="rail" id="rail" role="progressbar" aria-label="Passed checks" hidden><canvas id="liquid" aria-hidden="true"></canvas></div>
+              <div id="tip"></div>
+            </div>
+            <div class="review" hidden>
+              <div class="list-title"><h2>Inspect</h2><span id="tally"></span></div>
+              <div id="list"></div>
+            </div>
+          </section>
+          <article id="reader" aria-label="Public statement" hidden></article>
+        </section>
+        <section id="judge" class="page" hidden></section>
+        <section id="prefs" class="page" hidden><h2>Preferences</h2></section>
+      </div>
+    </section>
+  </main>
+  <footer hidden>
+    <div id="note" role="status"></div>
+    <div id="tools">
+      <button class="btn primary" data-action="useFile" hidden>Use this C++ file</button>
+      <button class="btn primary" data-action="returnDraft" hidden>Return to draft</button>
+      <button class="btn primary" data-action="draft" hidden>Start a draft</button>
+      <button class="btn primary" data-action="check" hidden>Run checks</button>
+      <button class="btn" data-action="cancelCheck" hidden>Cancel</button>
+      <button id="ask" class="btn" data-action="coachHint" hidden>Hint</button>
+    </div>
+  </footer>
+  <div id="veil" hidden></div>
+  <aside id="drawer" hidden aria-label="Kattnip menu" role="navigation"></aside>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

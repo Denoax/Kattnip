@@ -1,0 +1,26 @@
+#clock017,#chat017 form{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#clock017{justify-content:space-between;font-variant-numeric:tabular-nums}
+#result017,#chat017 p{white-space:pre-wrap;overflow-wrap:anywhere}
+#chat017{margin-block:10px 20px;line-height:1.45}
+#chat017 h2,#chat017 .question017,#clock017 time{color:var(--orange)}
+#chat017 textarea{min-width:0;flex:1 1 140px;color:inherit;background:transparent;border:1px solid #5f5f5f;border-radius:9px;padding:8px;font:inherit;resize:vertical}
+#chat017 progress{width:100%}
+#chat017 button{white-space:normal}
+#ask{position:relative;overflow:visible}
+@media(prefers-reduced-motion:no-preference){
+}
+#chat017 pre.answer{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;font:13px/1.55 var(--mono)}
+
+/* A shared reading column for guidance, diagnostic context and follow-ups. */
+#coach,#chat017{max-width:42em;margin:10px auto 16px;padding:6px 0;border:0;text-align:left;overflow-wrap:anywhere}
+#coach h2,#chat017 h2{font:600 18px/1.28 var(--ui,sans-serif);color:inherit;margin:0}
+#chat017 .review-head{margin-bottom:2px}
+#chat017 .question017,#chat017 .previous020 summary{color:#ccc;font-size:14px;line-height:1.45;margin:10px 0 5px}
+#chat017 .previous020 summary{cursor:pointer}
+#chat017 p,#coach p{white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0}
+#chat017 pre.answer,#coach pre.answer{font:13px/1.55 var(--vscode-editor-font-family,monospace);color:inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:none;padding:0;max-height:10em;overflow:auto}
+#chat017 form{display:flex;margin-top:10px;align-items:flex-end;gap:5px;padding:6px;background:#191919;border-radius:10px;border:1px solid #525252}
+#chat017 form textarea{min-width:4em;flex:1 1 88px;font:inherit;color:inherit;min-height:46px;line-height:1.4;background:none;border:0;padding:4px}
+#chat017 form button.btn{min-width:42px;min-height:36px;padding:5px 10px}
+#chat017 form:focus-within{border-color:#bbb}
+@media(forced-colors:active){#chat017 form,#chat017 textarea{border:1px solid ButtonText}}
